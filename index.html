@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="物理实验竞赛与数学建模竞赛辅导、物理本科毕设论文参考稿、理论物理数值计算与实验物理数据分析，可选开题报告撰写和答辩 PPT 制作。">
+  <title>格物毕设 · 物理本科毕业设计与竞赛辅导</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="illustration.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M5.7 18.6 3 21l.8-5A9 9 0 0 1 2.5 11C2.5 6 6.8 2.7 12 2.7S21.5 6 21.5 11s-4.2 8.7-9.5 8.7a12 12 0 0 1-6.3-1.1Z"/><path stroke-width="2.5" d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+  <symbol id="book" viewBox="0 0 32 32"><path d="M16 9Q10 5 3 6v19q7-1 13 3 6-4 13-3V6Q22 5 16 9v19"/><path d="M7 12q2-1 5 1m-5 4q2-1 5 1m8-5q3-2 5-1m-5 6q3-2 5-1"/></symbol>
+  <symbol id="paper" viewBox="0 0 32 32"><path d="M24 8V4H5v24h19v-7M10 10h8m-8 5h4m-4 7h2m4 0 1-5L27 7l4 4-10 10zM24 10l4 4"/></symbol>
+  <symbol id="slides" viewBox="0 0 32 32"><path d="M3 5h26v16H3zM1 5h30M16 21v7m-6 1 6-4 6 4M8 16l5-5 5 4 6-6"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10"/></symbol>
+  <symbol id="lab" viewBox="0 0 32 32"><path d="M11 3h10m-8 0v10L4 26q-1 3 3 3h18q4 0 3-3l-9-13V3M9 19q4-2 7 0t7 0"/><circle cx="14" cy="23" r="1"/><circle cx="19" cy="25" r=".6"/></symbol>
+  <symbol id="model" viewBox="0 0 32 32"><path d="M4 3v25h25M8 22q4-19 10-10t11-7"/><circle cx="12" cy="10" r="1.5"/><circle cx="23" cy="16" r="1.5"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="mark.svg" alt="">格物毕设</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home" aria-current="page">首页</a>
+      <a href="#competition-examples">竞赛辅导示例</a>
+      <a href="#thesis-examples">毕设和论文辅导示例</a>
+      <a href="#team">团队介绍</a>
+    </nav>
+    <button class="btn primary quick" data-contact><svg><use href="#chat"/></svg>立即咨询</button>
+  </div>
+</header>
+<main>
+  <div id="home" data-page tabindex="-1">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="copy">
+        <div class="eyebrow">本科物理 · 毕设与竞赛辅导</div>
+        <h1 id="headline">物理毕业设计<br>与<em>竞赛辅导</em></h1>
+        <p>从开题、数值计算到论文与答辩，按你的研究进度选择辅导。备赛团队可选择物理实验或数学建模训练。</p>
+        <div class="actions">
+          <button class="btn primary" data-jump="builder"><svg><use href="#layers"/></svg>毕设辅导</button>
+          <button class="btn" data-jump="competitions"><svg><use href="#cup"/></svg>竞赛辅导</button>
+        </div>
+      </div>
+      <div class="art">
+        <canvas id="well" aria-hidden="true" width="1500" height="1125"></canvas>
+        <div class="equation einstein">
+          <math aria-label="爱因斯坦场方程" display="block">
+            <msub><mi>G</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub>
+            <mo>+</mo><mi>Λ</mi><msub><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub>
+            <mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><mi>G</mi></mrow><msup><mi>c</mi><mn>4</mn></msup></mfrac>
+            <msub><mi>T</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub>
+          </math>
+        </div>
+        <div class="equation maxwell">
+          <math aria-label="麦克斯韦非齐次方程" display="block">
+            <msub><mo>∇</mo><mi>μ</mi></msub><msup><mi>F</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup>
+            <mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>J</mi><mi>ν</mi></msup>
+          </math>
+        </div>
+      </div>
+    </section>
+    <section id="packages" class="band">
+      <div class="wrap">
+        <div class="center"><h2>服务套餐</h2></div>
+        <form id="builder" tabindex="-1" class="package" aria-label="毕设辅导">
+          <div class="card-head">
+            <span class="icon"><svg aria-hidden="true"><use href="#paper"/></svg></span>
+            <h3 id="mainName"></h3><span class="badge">主套餐</span>
+            <span class="price" id="price"></span>
+          </div>
+          <p class="scope">选择理论或实验方向，按需加选开题报告与答辩 PPT。参考稿供学习和复核，考核材料由本人独立完成。</p>
+          <fieldset><legend>选择课题方向</legend><div id="tracks" class="options"></div></fieldset>
+          <fieldset><legend>附加套餐 <small>选填，可多选</small></legend><div id="extras" class="options"></div></fieldset>
+          <div class="order"><div><small>已选服务</small><div id="summary" aria-live="polite"></div></div>
+            <button class="btn primary" type="submit"><svg><use href="#chat"/></svg>咨询所选套餐</button>
+          </div>
+        </form>
+        <section id="competitions" class="package" tabindex="-1" aria-labelledby="contestTitle">
+          <div class="card-head">
+            <span class="icon"><svg aria-hidden="true"><use href="#cup"/></svg></span>
+            <h3 id="contestTitle">竞赛辅导</h3>
+          </div>
+          <div class="duo" id="courses"></div>
+          <p class="rules">辅导遵循各赛事规则。正式比赛期间，参赛队独立完成作品。</p>
+        </section>
+      </div>
+    </section>
+  </div>
+  <section id="competition-examples" data-page tabindex="-1" aria-label="竞赛辅导示例" hidden></section>
+  <section id="thesis-examples" data-page tabindex="-1" aria-label="毕设和论文辅导示例" hidden></section>
+  <section id="team" data-page tabindex="-1" aria-labelledby="teamTitle" hidden>
+    <div class="wrap feature">
+      <div class="center"><h1 id="teamTitle">团队介绍</h1></div>
+      <div class="duo" id="profiles"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#home"><img src="mark.svg" alt="">格物毕设</a><span>© 2026 格物毕设</span><a href="#home">返回首页</a></footer>
+<dialog id="dialog" aria-labelledby="title">
+  <button id="closeDialog" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <h2 id="title"></h2>
+  <form id="inquiry">
+    <fieldset class="service"><legend>咨询类型</legend><div class="choices"><label><input name="service" type="radio" value="thesis" checked>毕设辅导</label><label><input name="service" type="radio" value="contest">竞赛辅导</label></div></fieldset>
+    <fieldset id="thesisFields"><legend id="mainLegend"></legend><div class="choices" id="directions"></div></fieldset>
+    <fieldset id="contestFields" hidden disabled><legend>竞赛方向</legend><div class="choices" id="contestOptions"></div></fieldset>
+    <div id="labOptions" hidden></div>
+    <p id="need" aria-live="polite"></p>
+    <fieldset id="addFields"><legend>附加套餐（可多选）</legend><div class="choices" id="checks"></div></fieldset>
+    <label><span id="topicLabel">课题或研究方向</span><input name="topic" maxlength="90" placeholder="如 单摆实验中的误差分析"></label>
+    <label>期望日期（选填）<input name="date" type="date"></label>
+    <label>需要帮助的地方（选填）<textarea name="notes" maxlength="600" placeholder="请说明参数、已有数据或答辩时长等要求"></textarea></label>
+    <p id="hint"></p>
+    <div class="actions"><button class="btn primary" type="submit">复制咨询单</button><button class="btn" type="button" id="download">下载文本</button></div>
+    <a class="btn wide" id="email" href="mailto:" hidden>用邮件咨询</a>
+    <div role="status" id="feedback"></div>
+  </form>
+</dialog>
+</body>
+</html>
