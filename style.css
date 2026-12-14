@@ -137,7 +137,18 @@ main{min-height:calc(100svh - 185px)}
 .consent input{flex:none;accent-color:var(--deep);width:17px;height:17px;align-self:center;margin:0}
 .consent button{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
 .consent label,.consent input{cursor:pointer}
-#policy p{margin-top:14px}
+#policy{width:min(92vw,720px);padding:0;overflow:hidden}
+#policy[open]{display:flex;flex-direction:column}
+.policy-head,.policy-end{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid var(--border)}
+#policy h2{margin:0 0 4px}
+.policy-head small{color:var(--muted)}
+.policy-close{padding:10px;border-radius:50%;background:#f3ede5}
+.policy-body{min-height:0;overflow:auto;padding:22px 6% 28px;overscroll-behavior:contain;line-height:1.85}
+.policy-body:focus-visible{outline-offset:-3px}
+#policy h3{font-size:1.12rem;color:var(--deep);margin:22px 0 6px}
+#policy p+p{margin-top:10px}
+.policy-end{justify-content:flex-end;border-top:1px solid var(--border);border-bottom:none;padding-block:12px}
+.policy-end .btn{min-height:40px}
 .contact-fields select{height:46px;cursor:pointer}
 .contact-fields select:invalid{color:var(--muted)}
 .contact-fields option,.contact-fields optgroup{color:var(--ink)}
@@ -253,5 +264,9 @@ dialog h3{margin-top:22px}
  footer{flex-wrap:wrap;gap:12px}footer span{order:3;width:100%}
  dialog{padding:24px 20px}.choices>*{font-size:.88rem}
 }
-@media(max-width:380px){.bar nav{font-size:clamp(.7rem,3.28vw,.8rem);gap:2px}.hero .btn{white-space:nowrap}.hero .btn{padding:0 10px}.quick svg{display:none}.brand{gap:5px}.price{width:100%}.package{padding:14px}.package small{margin:0}}
+@media(max-width:480px){
+ .bar nav a span{display:none}
+ .bar nav{font-size:clamp(.82rem,3.7vw,.95rem);gap:3px}
+}
+@media(max-width:380px){.hero .btn{white-space:nowrap}.hero .btn{padding:0 10px}.quick svg{display:none}.brand{gap:5px}.price{width:100%}.package{padding:14px}.package small{margin:0}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

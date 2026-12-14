@@ -258,6 +258,7 @@ for (const button of document.querySelectorAll('[data-policy]')) {
     $('#terms').hidden = button.dataset.policy !== 'terms';
     $('#privacy').hidden = button.dataset.policy !== 'privacy';
     policy.showModal();
+    policy.querySelector('.policy-body').scrollTop = 0;
   };
 }
 contactForm.oninput = () => {
