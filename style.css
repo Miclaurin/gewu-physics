@@ -121,8 +121,31 @@ main{min-height:calc(100svh - 185px)}
 #courses h4{display:flex;align-items:center;gap:12px;font:700 1.24rem/1.5 var(--serif);margin:0}
 #courses .icon{width:36px;height:36px}
 #courses .icon svg{width:24px;height:24px}
-#team{background:#f6f4ee}
-#teamTitle{font-size:clamp(2rem,3vw,2.65rem);margin:0}
+#team,#contact{background:#f6f4ee}
+#teamTitle,#contactTitle{font-size:clamp(2rem,3vw,2.65rem);margin:0}
+#contactForm{padding:0;overflow:hidden;max-width:940px}
+#contactForm b{color:var(--deep)}
+.contact-head{display:flex;align-items:center;gap:16px;padding:24px 4.5%;background:#fbefe6;border-bottom:1px solid #ead8cb}
+.contact-head .icon{background:#fffaf5;flex:none}
+.contact-head h2{font-size:1.45rem}
+.contact-head p,.contact-bottom p{font-size:.91rem;margin-top:4px}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding:32px 4.5% 22px}
+.contact-fields .full{grid-column:1/-1}
+.contact-fields label{min-width:0;font-weight:500}
+.contact-fields label>:is(input,select,textarea),#contactStatus textarea{font:inherit;font-weight:400;color:inherit;display:block;width:100%;min-width:0;margin-top:6px;border:1px solid var(--border);border-radius:9px;background:white;padding:10px 13px;line-height:1.5}
+.consent{display:flex;gap:10px;align-items:baseline;padding:12px 16px;border-radius:10px;background:#f6f4ee;font-size:.95rem}
+.consent input{flex:none;accent-color:var(--deep);width:17px;height:17px;align-self:center;margin:0}
+.consent button{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.consent label,.consent input{cursor:pointer}
+#policy p{margin-top:14px}
+.contact-fields select{height:46px;cursor:pointer}
+.contact-fields select:invalid{color:var(--muted)}
+.contact-fields option,.contact-fields optgroup{color:var(--ink)}
+.contact-fields :is(input,select,textarea):focus{outline:2px solid var(--accent);outline-offset:1px}
+.contact-fields textarea{min-height:106px}
+.contact-bottom{border-top:1px solid var(--border);padding:20px 4.5% 26px}
+.contact-bottom .actions{margin-top:16px;flex-wrap:wrap}
+#contactStatus:not(:empty){padding:0 4.5% 24px;color:var(--deep)}
 footer{padding:33px 0;color:var(--muted);font-size:.9rem}
 footer .brand{font-size:1.16rem;color:var(--ink)}
 footer img{max-width:32px}
@@ -181,7 +204,7 @@ dialog h3{margin-top:22px}
  .wrap{width:90%}.hero{grid-template-columns:49% 51%}.art{width:110%}
 
 }
-@media(min-width:741px) and (max-width:910px){
+@media(min-width:741px) and (max-width:990px){
  .bar nav{gap:13px;margin-right:0;font-size:.87rem}
  .bar .quick{padding:0 12px}.bar .quick svg{display:none}
 }
@@ -192,6 +215,12 @@ dialog h3{margin-top:22px}
 }
 @media(max-width:740px){
  :root{scroll-padding-top:98px}
+ .contact-fields{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:22px}
+ .contact-head{gap:10px;padding-block:18px}
+ .contact-head .icon{width:38px;height:38px}
+ .contact-head h2{font-size:1.25rem}
+ .contact-head p{font-size:.82rem}
+ .contact-bottom .btn{flex:1;padding-inline:10px;white-space:nowrap}
  .feature{padding-block:44px}
  .duo{grid-template-columns:1fr;gap:16px;margin-top:24px}
  .duo h3{font-size:1.29rem}
@@ -200,7 +229,7 @@ dialog h3{margin-top:22px}
  .quick{margin-left:auto;min-height:37px;padding:0 12px;font-size:.88rem}
  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:8px;width:94%}
  .bar .brand{margin-left:2%}.bar .quick{margin-right:2%}
- .bar nav{order:3;display:flex;flex:0 0 100%;margin:0;justify-content:space-between;overflow-x:auto;gap:4px;font-size:clamp(.8rem,3.45vw,.97rem)}
+ .bar nav{order:3;display:flex;flex:0 0 100%;margin:0;justify-content:space-between;overflow-x:auto;gap:4px;font-size:clamp(.76rem,3.35vw,.97rem)}
  .bar nav a{white-space:nowrap;padding:12px 0}
 
  #profiles article{display:block}
@@ -224,5 +253,5 @@ dialog h3{margin-top:22px}
  footer{flex-wrap:wrap;gap:12px}footer span{order:3;width:100%}
  dialog{padding:24px 20px}.choices>*{font-size:.88rem}
 }
-@media(max-width:380px){.bar nav{font-size:clamp(.75rem,3.52vw,.83rem);gap:2px}.hero .btn{white-space:nowrap}.hero .btn{padding:0 10px}.quick svg{display:none}.brand{gap:5px}.price{width:100%}.package{padding:14px}.package small{margin:0}}
+@media(max-width:380px){.bar nav{font-size:clamp(.7rem,3.28vw,.8rem);gap:2px}.hero .btn{white-space:nowrap}.hero .btn{padding:0 10px}.quick svg{display:none}.brand{gap:5px}.price{width:100%}.package{padding:14px}.package small{margin:0}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

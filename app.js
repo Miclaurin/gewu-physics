@@ -18,6 +18,7 @@ function showPage() {
     else link.removeAttribute('aria-current');
   }
   if (dialog.open) dialog.close();
+  document.querySelector('#policy[open]')?.close?.();
   document.title = active === links[0] ? homeTitle : active.textContent + ' · 格物毕设';
   document.querySelector('footer').hidden = active.hash.endsWith('-examples');
   window.scrollTo({top:0,behavior:'instant'});
@@ -234,6 +235,54 @@ dialog.onclick = event => {
 
 const mail = $('#email');
 mail.hidden = !email;
+const contactForm = $('#contactForm');
+const contactStatus = $('#contactStatus');
+if (email) {
+  $('#contactMail').hidden = false;
+  $('#contactHint').textContent = '咨询邮箱为 ' + email + '。选择用邮件咨询后，请在邮件客户端确认发送。';
+}
+function contactText(data) {
+  const labels = {visitor:'姓名',phone:'手机号',reply:'邮箱',messenger:'QQ / 微信',
+    school:'学校',major:'专业',serviceType:'服务类型',urgency:'紧急程度',subject:'课题方向 / 题目',message:'需求描述'};
+  const lines = ['格物毕设 · 免费咨询单'];
+  for (const [key,label] of Object.entries(labels)) {
+    const value = data.get(key)?.trim();
+    if (value) lines.push(label + '  ' + value);
+  }
+  return lines.join('\n');
+}
+const policy = $('#policy');
+for (const button of document.querySelectorAll('[data-policy]')) {
+  button.onclick = () => {
+    $('#policyTitle').textContent = button.textContent;
+    $('#terms').hidden = button.dataset.policy !== 'terms';
+    $('#privacy').hidden = button.dataset.policy !== 'privacy';
+    policy.showModal();
+  };
+}
+contactForm.oninput = () => {
+  contactStatus.textContent = '';
+  contactForm.elements.message.setCustomValidity('');
+};
+contactForm.onsubmit = event => {
+  event.preventDefault();
+  const message = contactForm.elements.message;
+  if (!message.value.trim()) {
+    message.setCustomValidity('请填写需求描述。');
+    return message.reportValidity();
+  }
+  const text = contactText(new FormData(contactForm));
+  const action = event.submitter?.value;
+  contactStatus.textContent = '';
+  if (action === 'download') {
+    downloadText(text);
+    contactStatus.textContent = '已生成咨询单，请将文件发送给学长。';
+  } else if (action === 'mail' && email) {
+    location.href = mailLink(text);
+  } else {
+    copyText(text,contactStatus);
+  }
+};
 $('#hint').textContent = email ? '可复制咨询单，或在邮箱中确认并发送给 '+email+'。' :
   '此页仅生成咨询单，未连接收件邮箱。请复制或下载后自行转发，不会自动发送。';
 function consult(courseId) {
@@ -285,35 +334,42 @@ function inquiryText() {
     '具体问题 '+(data.get('notes').trim() || '希望先了解交付安排和费用')].join('\n');
 }
 form.oninput = () => feedback.textContent = '';
-form.onsubmit = async event => {
+form.onsubmit = event => {
   event.preventDefault();
   const text = inquiryText();
-  if (!text) return;
+  if (text) copyText(text,feedback);
+};
+async function copyText(text,output) {
   try {
     await navigator.clipboard.writeText(text);
-    feedback.textContent = '已复制，可粘贴到聊天或邮件中发送。';
+    output.textContent = '已复制，可粘贴到聊天或邮件中发送。';
   } catch {
-    feedback.textContent = '无法自动复制，请手动复制下方内容或下载文本。';
+    output.textContent = '无法自动复制，请手动复制下方内容或下载文本。';
     const manual = document.createElement('textarea');
     manual.value = text;
     manual.readOnly = true;
     manual.style.width = '100%';
     manual.setAttribute('aria-label','咨询单内容');
-    feedback.append(manual);
+    output.append(manual);
     manual.select();
   }
-};
+}
 $('#download').onclick = () => {
   const text = inquiryText();
-  if(!text) return;
+  if (text) downloadText(text);
+};
+function downloadText(text) {
   const a = document.createElement('a');
   a.download = '格物毕设咨询单.txt';
   a.href = URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
-};
+}
+function mailLink(text) {
+  return 'mailto:'+email+'?subject='+encodeURIComponent(text.split('\n')[0])+'&body='+encodeURIComponent(text);
+}
 mail.onclick = event => {
   const text = inquiryText();
   if (!email || !text) return event.preventDefault();
-  mail.href = 'mailto:'+email+'?subject='+encodeURIComponent(text.split('\n')[0])+'&body='+encodeURIComponent(text);
+  mail.href = mailLink(text);
 };
